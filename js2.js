@@ -753,10 +753,9 @@ uz:{k1:'Erkaklar kiyimi',k2:'Turkiya va Xitoydan',open:'Ochish',
 (function q(o){for(const k in o){if(typeof o[k]==='string')o[k]=uzq(o[k]);else if(o[k]&&typeof o[k]==='object')q(o[k])}})(X.uz);
 const x=k=>X[S.lang||'ru'][k];
 function topo(seed){let s=seed,r=()=>(s=(s*9301+49297)%233280)/233280,out='';
- for(let c=0;c<3;c++){const cx=150+r()*700,cy=120+r()*760,ph=r()*6;
-  for(let k=1;k<=7;k++){const R=40+k*58+r()*14;let d='';
-   for(let a=0;a<=64;a++){const an=a/64*Math.PI*2,rr=R*(1+.16*Math.sin(an*3+ph+k*.35)+.09*Math.sin(an*5+ph*1.7));d+=(a?'L':'M')+(cx+Math.cos(an)*rr).toFixed(0)+' '+(cy+Math.sin(an)*rr*.86).toFixed(0)}
-   out+=`<path d="${d}Z"/>`}}
+ for(let c=0;c<3;c++){const x0=-120+r()*900,y0=80+r()*760,w=260+r()*320,h=160+r()*260,dir=r()<.5?1:-1;
+  for(let k=0;k<6;k++){const o=k*26,xs=x0+(dir>0?o:-o),y=y0+o,xe=xs+dir*(w-o*1.3);
+   out+=`<path d="M${xs.toFixed(0)} ${y.toFixed(0)} L${(xs+dir*w*.55).toFixed(0)} ${y.toFixed(0)} Q${xe.toFixed(0)} ${y.toFixed(0)} ${xe.toFixed(0)} ${(y+h-o*.6).toFixed(0)}"/>`}}
  return `<svg class="topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${out}</svg>`}
 const two=(a,b)=>`<span class="G">${a}</span><span class="S gd">${b}</span>`;
 const ptopo=seed=>`<div class="ptopo">${topo(seed)}</div>`;
@@ -777,7 +776,7 @@ function vHome(){const L=lookBy(HOME_LOOK),cfg=lcfg(HOME_LOOK),tt=totals(lookLin
  const letters='BILCEE'.split('').map(c=>`<span>${c}</span>`).join('');
  const scHtml=SCAT.map(([id,im,cap],i)=>{const p=by(id);return `<div class="scr ${i%2?'r':''}"><a class="sca s${i+1}" href="#/p/${p.id}" data-sp="${[.5,1.1,.3,.8,1.3,.6,1][i]}" data-cur="${x('open')}"><div class="cp"><span>${esc(nm(p))}</span><span class="num">${num(p.price)}</span></div><div class="im"><img loading="lazy" decoding="async" src="${src(im,'m')}" alt="${esc(nm(p))}"></div></a>
   <div class="sct t${i+1} ${[1,2,6].includes(i)?'ra':''}"><p class="stb">${x('sf')[cap]}</p><p class="sts">${p.sizes[0]}–${p.sizes[p.sizes.length-1]} · ${t('nColors',p.colors.length)}</p></div></div>`});
- const mt='<svg viewBox="0 0 60 26"><path d="M2 24 L16 9 L23 16 L36 3 L45 13 L50 9 L58 24"/></svg>';
+ const mt='<svg viewBox="0 0 60 28"><path d="M2 3 L18 3 Q27 3 27 26 M6 9 L18 9 Q24 9 24 26 M10 15 L18 15 Q21 15 21 26 M58 3 L42 3 Q33 3 33 26 M54 9 L42 9 Q36 9 36 26 M50 15 L42 15 Q39 15 39 26"/></svg>';
  const note=(k,c)=>{const [a,b,d]=x(k);return `<div class="snote ${c}"><span class="l1 G">${a}</span><span class="l2 S">${b}</span><span class="l3">${mt}${d}</span></div>`};
  return `<div class="v3"><section class="vhero" id="hero">${topo(3)}<h1 class="vh">BILCEE. ${t('season')}</h1>
   <div class="h-word S hw" aria-hidden="true">${letters}</div>
@@ -786,7 +785,7 @@ function vHome(){const L=lookBy(HOME_LOOK),cfg=lcfg(HOME_LOOK),tt=totals(lookLin
   <div class="h-foot"><div class="htg">${t('season')}</div><div class="h-cta"><a class="btn gold" href="#/catalog">${t('heroB1')}</a><a class="btn line" href="#/looks">${t('heroB2')}</a></div><div class="fx">${x('hf')}</div></div></section>
  <section class="kin" id="kin" aria-hidden="true">${topo(11)}<div class="krow k1 S gd">${(x('k1')+' · ').repeat(4)}</div><div class="krow k2 G">${(x('k2')+' · ').repeat(4)}</div>
   <div class="ktile"><img class="duo" loading="lazy" src="${src('puffer-d2','m')}" alt=""></div>
-  <svg class="kmt" viewBox="0 0 600 260"><path id="kpath" d="M14 236 L150 92 L214 156 L330 22 L412 118 L458 78 L586 236"/><path id="kpath2" d="M214 156 L262 108 L300 146 M150 92 L176 150 L134 204"/></svg></section>
+  <svg class="kmt" viewBox="0 0 600 280"><path id="kpath" d="M20 30 L180 30 Q270 30 270 260 M60 90 L180 90 Q240 90 240 260 M100 150 L180 150 Q210 150 210 260"/><path id="kpath2" d="M580 30 L420 30 Q330 30 330 260 M540 90 L420 90 Q360 90 360 260 M500 150 L420 150 Q390 150 390 260"/></svg></section>
  <section class="stmt" id="stmt">${topo(17)}<p>${x('stmt').map(([w,s])=>`<span class="w ${s?'S gd':'G'}">${w}</span>`).join(' ')}</p></section>
  <section class="scat" id="scat">${scHtml[0]}${scHtml[1]}${note('n1','')}${scHtml[2]}${scHtml[3]}${scHtml[4]}${note('n2','b')}${scHtml[5]}${scHtml[6]}</section>
  <section class="split" id="split">${topo(5)}<div class="cols">
@@ -887,7 +886,7 @@ function gate(){const g=$('#gate'),token=++gateToken;$('#langbar')?.remove();Obj
  <button class="vgh b" data-a="pick" data-l="uz" lang="uz" aria-label="O‘zbekcha"><img class="duo" src="${src('store-night','m')}" alt=""><span class="gw G">O‘zbekcha</span><span class="gs cap"><i></i>O‘zbek tilida davom etish<i></i></span></button>
  <button class="vgh a" data-a="pick" data-l="ru" lang="ru" aria-label="Русский"><img class="duo" src="${src('hero-puffer','m')}" alt=""><span class="gw S gd">Русский</span><span class="gs cap"><i></i>Продолжить на русском<i></i></span></button>
  <div class="gg S gd" id="gg" aria-live="polite"></div>
- <div class="gc"><svg class="ringsvg" viewBox="0 0 140 140"><circle class="rb" cx="70" cy="70" r="67"/><circle class="rf" id="gring" cx="70" cy="70" r="67"/></svg><svg class="mtn" viewBox="0 0 60 28"><path id="gmt" d="M2 26 L16 10 L23 17 L36 3 L45 14 L50 10 L58 26"/></svg><div class="gn num" id="gn">0</div></div>
+ <div class="gc"><svg class="ringsvg" viewBox="0 0 140 140"><circle class="rb" cx="70" cy="70" r="67"/><circle class="rf" id="gring" cx="70" cy="70" r="67"/></svg><svg class="mtn" viewBox="0 0 60 28"><path id="gmt" d="M2 3 L18 3 Q27 3 27 26 M6 9 L18 9 Q24 9 24 26 M10 15 L18 15 Q21 15 21 26 M58 3 L42 3 Q33 3 33 26 M54 9 L42 9 Q36 9 36 26 M50 15 L42 15 Q39 15 39 26"/></svg><div class="gn num" id="gn">0</div></div>
  <div class="gbot cap">Tilni tanlang &nbsp;/&nbsp; Выберите язык &nbsp;·&nbsp; demo</div>`;
  OV.sync();$('.vgh',g).focus({preventScroll:true});
  if(RM()){$('#gn').textContent='100';GATE.loaded=true;return}
