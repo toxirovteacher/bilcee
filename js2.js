@@ -732,7 +732,7 @@ function sizeDlgHTML(tab,pid){const p=pid&&by(pid);
 /* ================= V3 SCENES: home page, footer, language gate, motion (GSAP + ScrollTrigger + Lenis) ================= */
 const X={
 ru:{k1:'Мужская одежда',k2:'из Турции и Китая',open:'Открыть',
- stmt:[['Пуховики,',0],['трикотаж',1],['и',0],['обувь.',0],['Доставка',0],['по Андижану.',1],['Каждый день',0],['до полуночи.',1]],
+ stmt:[['Отличное',0],['качество',1],['и',0],['низкие',0],['цены.',1],['Фуркат',0],['211,',0],['у рынка',0],['Конечка.',1]],
  n1:['Турция','и Китай.','Качество видно вблизи.'],n2:['Оплата','как удобно.','Наличные, карта, Click, перевод.'],
  sp1a:'Готовые',sp1b:'образы',sp1d:'Куртка или пуховик, свитер, джинсы и обувь. Размер и цвет у каждой вещи свой, лишнее можно убрать.',
  sp2a:'Весь',sp2b:'каталог',sp2d:'Пуховики, трикотаж, джинсы и обувь: поиск и фильтр по размеру и цвету.',
@@ -741,7 +741,7 @@ ru:{k1:'Мужская одежда',k2:'из Турции и Китая',open:'
  whyH:'Почему BILCEE',why:['Качество из Турции и Китая','Доставка есть','Наличные, карта, Click, перевод','Каждый день 09:00–24:00'],
  lkA:'Готовые',lkB:'образы',ftA:'Заходите',ftB:'примерить',hf:'Турция и Китай<br>Доставка по Андижану',sigA:'Соберите',sigB:'свой образ',from:'от '},
 uz:{k1:'Erkaklar kiyimi',k2:'Turkiya va Xitoydan',open:'Ochish',
- stmt:[['Puxovik,',0],['trikotaj',1],['va',0],['poyabzal.',0],['Andijon',0],["bo'ylab",1],['yetkazamiz.',0],['Har kuni',0],['24:00 gacha.',1]],
+ stmt:[["A'lo",0],['sifat',1],['va',0],['arzon',0],['narxlar.',1],['Furqat',0],['211,',0],['Konechka',1],['yonida.',0]],
  n1:['Turkiya','va Xitoy.',"Sifati yaqindan ko'rinadi."],n2:["To'lov",'qulay usulda.',"Naqd, karta, Click, o'tkazma."],
  sp1a:'Tayyor',sp1b:'obrazlar',sp1d:"Kurtka yoki puxovik, sviter, jinsi va poyabzal. Har bir kiyimning o'lchami va rangi alohida, keraksizini olib tashlash mumkin.",
  sp2a:"To'liq",sp2b:'katalog',sp2d:"Puxovik, trikotaj, jinsi va poyabzal: qidiruv hamda o'lcham va rang bo'yicha filtr.",
