@@ -47,17 +47,17 @@ const P=[
   kw:'chelsi chelsea челси ботинки botinka etik обувь poyabzal zamsh замша'},
  {id:'sviter',cat:'knit',sz:'knit',ru:'Свитер',uz:'Sviter',price:155000,
   sizes:CL, // ASSUMED sizes: confirm with shop
-  colors:['navy'],ph:{navy:['sweater-navy']},
+  colors:['navy'],ph:{navy:['sweater-navy','zip-grey']},lk:{navy:['zip-grey','kuz']},
   dr:'Тёмно-синий свитер: под куртку или сам по себе.',du:"To'q ko'k sviter: kurtka ostidan yoki alohida kiyiladi.",
   kw:'sviter свитер кофта kofta trikotaj трикотаж'},
  {id:'jinsi',cat:'shim',sz:'trousers',ru:'Джинсы selvedge',uz:'Selvedge jinsi',price:300000,
   sizes:TR, // ASSUMED sizes: confirm with shop
-  colors:['indigo'],ph:{indigo:['jeans']},
+  colors:['indigo'],ph:{indigo:['jeans','zip-grey']},lk:{indigo:['zip-grey','kuz']},
   dr:'Тёмные джинсы selvedge.',du:"To'q rangli selvedge jinsi.",
   kw:'jinsi джинсы shim брюки штаны denim деним selvedge'},
  {id:'zip',cat:'outer',sz:'outer',ru:'Трикотажная куртка на молнии',uz:'Zamokli trikotaj kurtka',price:540000,
   sizes:CL, // ASSUMED sizes: confirm with shop
-  colors:['grey'],ph:{grey:['zip-grey']},
+  colors:['grey'],ph:{grey:['zip-grey']},lk:{grey:['zip-grey','kuz']},
   dr:'Серая трикотажная куртка на молнии: высокий воротник, карманы на молнии.',du:"Kulrang trikotaj kurtka: baland yoqa, zamokli cho'ntaklar.",
   kw:'zip kurtka куртка kofta кофта zamok zamokli молния trikotaj трикотаж'}
 ];
@@ -405,7 +405,7 @@ const normQ=s=>String(s||'').toLowerCase().replace(/[’‘ʻʼ'`]/g,'').replace
 function matchQ(p,q){const hay=normQ([p.ru,p.uz,p.kw,T.ru['c_'+p.cat],T.uz['c_'+p.cat]].join(' '));
   return normQ(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
 function filtered(){const f=S.filters;
-  let a=P.filter(p=>(!f.cat||p.cat===f.cat)&&(!f.size||p.sizes.includes(f.size))&&(!f.color||p.colors.includes(f.color))&&(!f.q||matchQ(p,f.q)));
+  let a=P.filter(p=>(!f.cat||p.cat===f.cat)&&(!f.size||(p.sizes.includes(f.size)&&(p.models?p.models.map(m=>m.id):(p.colors.length?p.colors:[''])).some(v=>stOf(p,v,f.size)!=='out')))&&(!f.color||p.colors.includes(f.color))&&(!f.q||matchQ(p,f.q)));
   const lo=p=>p.price;
   if(f.sort==='up')a.sort((x,y)=>lo(x)-lo(y)||x.o-y.o);
   else if(f.sort==='down')a.sort((x,y)=>(y.priceTo||y.price)-(x.priceTo||x.price)||x.o-y.o);
@@ -439,8 +439,8 @@ const cardImgs=p=>p.models?[p.models[0].img,p.models[1].img]:(()=>{const a=p.ph[
 const swLine=p=>p.models?`<p class="sw">${t('nModels',p.models.length)}</p>`:
  `<p class="sw" aria-label="${esc(t('colors')+': '+p.colors.map(colName).join(', '))}">${p.colors.map(c=>`<i style="background:${COL[c].hex}"></i>`).join('')}<span>${t('nColors',p.colors.length)}</span></p>`;
 function wishBtn(p,cls){const on=S.saved.includes(p.id);return `<button class="${cls}${on?' on':''}" data-a="wish" data-id="${p.id}" aria-pressed="${on}" aria-label="${esc(t(on?'wishOff':'wishOn')+': '+nm(p))}">${ic('heart')}</button>`}
-function card(p){const im=cardImgs(p);
- return `<article class="card" data-cur="${x('open')}"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(im[0],'t','')}${im[1]!=null?pimg(im[1],'t','','alt'):''}</a>${wishBtn(p,'wish')}
+function card(p){const im=cardImgs(p),bd=badgeOf(p);
+ return `<article class="card" data-cur="${x('open')}"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(im[0],'t','')}${im[1]!=null?pimg(im[1],'t','','alt'):''}${bd?`<span class="bdg6 ${bd}">${t(bd==='out'?'badgeOut':'badgeLow')}</span>`:''}</a>${wishBtn(p,'wish')}
  <div class="ci"><h3><a href="#/p/${p.id}">${esc(nm(p))}</a></h3><p class="pr">${fmtR(priceOf(p))}</p>${swLine(p)}</div></article>`}
 const hd=(h,sub,lvl)=>`<header class="sh"><h${lvl||2} class="S">${h}</h${lvl||2}>${sub?`<p>${sub}</p>`:''}</header>`;
 /* ================= OUTFIT PHOTOGRAPH WITH HOTSPOTS ================= */
@@ -511,7 +511,7 @@ function galOf(p,sel){
  if(own.length)return {imgs:[...own,...(p.more||[])],rep:false};
  return {imgs:[...new Set(Object.values(p.ph||{}).flat().concat(p.more||[]))],rep:!!sel.color}}
 function galleryHTML(p){const sel=selOf(p),g=galOf(p,sel),n=g.imgs.length,alt=nm(p)+(sel.color?', '+colName(sel.color).toLowerCase():'');
- return `<div class="gal-tr n${Math.min(n,3)}" id="galtr">${g.imgs.map((i,k)=>`<button class="gal-i ph" data-a="lb" data-k="${k}" aria-label="${esc(t('zoomA',{k:k+1,n}))}">${pimg(i,'m',alt+' — '+(k+1),'',k===0)}${p.models&&!sel.vid?`<span class="gal-m">№ ${k+1}</span>`:''}</button>`).join('')}</div>
+ return `<div class="gal-tr n${Math.min(n,3)}" id="galtr">${g.imgs.map((i,k)=>`<button class="gal-i ph" data-a="lb" data-k="${k}" aria-label="${esc(t('zoomA',{k:k+1,n}))}">${pimg(i,'m',alt+' — '+(k+1),'',k===0)}${p.lk&&p.lk[sel.color]&&p.lk[sel.color][0]===i?`<span class="gal-w">${ic('look')}${t('galWorn')}</span>`:''}${p.models&&!sel.vid?`<span class="gal-m">№ ${k+1}</span>`:''}</button>`).join('')}</div>
  ${n>1?`<p class="gal-c" aria-hidden="true"><span id="galc">1</span> / ${n}</p><div class="fiveThumb">${g.imgs.map((im,i)=>`<button data-a="thumb5" data-k="${i}" aria-label="${i+1} / ${n}">${pimg(im,"t","")}</button>`).join("")}</div>`:''}
  ${g.rep?`<p class="gal-n">${t('repNote',{c:colName(sel.color)})}</p>`:''}${wishBtn(p,'wish')}`}
 function panelHTML(p){const sel=selOf(p),r=priceOf(p,sel.vid),sizes=sizesOf(p,sel.color),mine=S.sizes[p.sz];
@@ -523,9 +523,9 @@ function panelHTML(p){const sel=selOf(p),r=priceOf(p,sel.vid),sizes=sizesOf(p,se
  `<fieldset class="fld"><legend>${t('color')}: <b>${colName(sel.color)}</b></legend>
   <div class="sws">${p.colors.map(c=>`<button class="swb${sel.color===c?' on':''}" data-a="color" data-c="${c}" aria-pressed="${sel.color===c}" aria-label="${esc(colName(c))}" title="${esc(colName(c))}" style="--c:${COL[c].hex}"><span></span></button>`).join('')}</div></fieldset>`}
  <fieldset class="fld" id="sizefld"><legend>${t('size')}${sel.size?': <b>'+sel.size+'</b>':''}</legend>
-  <div class="szs">${sizes.map(s=>`<button class="sz${sel.size===s?' on':''}${mine===s?' mine':''}" data-a="size" data-s="${s}" aria-pressed="${sel.size===s}">${s}${mine===s?`<small>${t('yours')}</small>`:''}</button>`).join('')}</div>
+  <div class="szs">${sizes.map(s=>szBtn(p,vOf(p,sel.color,sel.vid),s,{act:'size',on:sel.size===s})).join('')}</div>
   ${mine&&!sizes.includes(mine)?`<p class="hint warn">${t('mineNA',{s:mine})}</p>`:''}
-  <p class="hint">${t('stockNote')} <button class="lnk" data-a="sizes" data-tab="guide" data-p="${p.id}">${ic('ruler')}${t('sizeGuide')}</button></p></fieldset>
+  <p class="hint">${t('stLegend')} <button class="lnk" data-a="sizes" data-tab="guide" data-p="${p.id}">${ic('ruler')}${t('sizeGuide')}</button></p></fieldset>
  <p class="err" id="perr" role="alert"${sel.err?'':' hidden'}>${sel.err?t(sel.err):''}</p>
  <div class="pp-act"><button class="btn dark wide" data-a="add" data-id="${p.id}">${ic('bag')}${t('add')}</button>${wishBtn(p,'wishb')}</div>
  <div class="pp-links">${tga(askText('avail',p,sel),'lnk',ic('tg')+t('askAvail'))}${tga(askText('fit',p,sel),'lnk',ic('store')+t('askFit'))}<button class="lnk" data-a="share" data-id="${p.id}">${ic('share')}${t('share')}</button></div>
@@ -538,12 +538,11 @@ function buybarHTML(p){const sel=selOf(p);
  return `<div><b>${fmtR(priceOf(p,sel.vid))}</b><small>${sel.size?[sel.color?colName(sel.color):'',t('size')+' '+sel.size].filter(Boolean).join(' · '):t('pick')}</small></div><button class="btn gold" data-a="add" data-id="${p.id}">${t('addS')}</button>`}
 function vProduct(id){const p=by(id);if(!p)return vNotFound();
  const inLooks=LOOKS.filter(l=>l.slots.some(s=>s.pid===p.id));
- const also=P.filter(x=>x.id!==p.id&&x.cat===p.cat).concat(P.filter(x=>x.cat!==p.cat)).slice(0,4);
  return `<section class="page light pdp"><div class="wrap pdp-in">
   <div class="gal" id="pgal">${galleryHTML(p)}</div>
   <div class="pp" id="ppanel">${panelHTML(p)}</div></div>
   ${inLooks.length?`<div class="wrap rel">${hd(t('inLooks'))}<div class="lcards">${inLooks.map(l=>lookCard(l).replace('<a ', '<a data-a="fromproduct5" data-pid="'+id+'" data-l="'+l.id+'" ')).join('')}</div></div>`:''}
-  <div class="wrap rel">${hd(t('also'))}<div class="grid">${also.map(card).join('')}</div></div>
+  <div id="rec6">${recHTML(p)}</div>
  </section><div class="buybar" id="buybar">${buybarHTML(p)}</div>${footer()}`}
 function vNotFound(){return `<section class="page light"><div class="wrap empty"><h1 class="S">${t('nfH')}</h1><p>${t('nfP')}</p><a class="btn dark" href="#/catalog">${t('emptyB')}</a></div></section>`}
 
@@ -566,7 +565,7 @@ function lookRow(L,cfg,s,i){const o=slotInfo(L,cfg,s,i),v=o.v,p=o.p,sizes=sizesO
   <label class="tgl"><input type="checkbox" data-i="lon" data-l="${L.id}" data-k="${s.k}"${v.on?' checked':''}><span>${v.on?t('inLook'):tr5('Qaytarish','Вернуть')}</span></label></div>
  ${v.on?`<div class="lk-opt">
   ${p.colors.length?`<div class="lk-o"><span>${t('color')}: <b>${v.color?colName(v.color):t('pickShort')}</b></span><div class="sws sm">${p.colors.map(c=>`<button class="swb${v.color===c?' on':''}" data-a="lcolor" data-l="${L.id}" data-k="${s.k}" data-c="${c}" aria-pressed="${v.color===c}" aria-label="${esc(colName(c))}" title="${esc(colName(c))}" style="--c:${COL[c].hex}"><span></span></button>`).join('')}</div></div>`:''}
-  <div class="lk-o"><span>${t('size')}: <b>${v.size||t('pickShort')}</b></span><div class="szs sm">${sizes.map(z=>`<button class="sz${v.size===z?' on':''}${mine===z?' mine':''}" data-a="lsize" data-l="${L.id}" data-k="${s.k}" data-s="${z}" aria-pressed="${v.size===z}">${z}</button>`).join('')}</div></div>
+  <div class="lk-o"><span>${t('size')}: <b>${v.size||t('pickShort')}</b></span><div class="szs sm">${sizes.map(z=>`${(st=>`<button class="sz${v.size===z?' on':''}${mine===z?' mine':''}${st==='out'?' out':st==='low'?' low':''}" data-a="lsize" data-l="${L.id}" data-k="${s.k}" data-s="${z}" aria-pressed="${v.size===z}"${st==='out'?` disabled aria-label="${esc(z+': '+t('stOut'))}"`:''}>${z}${st==='low'?`<small>${t('stLow')}</small>`:''}</button>`)(stOf(p,v.color,z))}`).join('')}</div></div>
   ${!v.size&&(v.conflict||mine&&!sizes.includes(mine))?`<p class="hint warn">${warn5()} · ${sizes.join(" / ")}</p>`:""}${cfg.err&&(!v.size||(p.colors.length&&!v.color))?`<p class="err" role="alert">${t(!v.size?'eSize':'eColor')}</p>`:''}
   ${others.length?`<div class="lk-o alt"><span>${t('replace')}</span><div class="chips">${others.map(id=>`<button class="chip" data-a="lrep" data-l="${L.id}" data-k="${s.k}" data-pid="${id}">${esc(nm(by(id)))} · ${fmtR(priceOf(by(id)))}</button>`).join('')}</div></div>`:''}
  </div>`:''}</li>`}
@@ -576,7 +575,7 @@ function lookSum(L,cfg){const lines=lookLines(L.id),tt=totals(lines),miss=L.slot
  ${tt.range?`<p class="hint">${t('rangeNote')}</p>`:''}
  ${lines.length&&miss.length?`<p class="hint${cfg.err?' warn':''}">${t('lkMiss')}: ${miss.map(s=>esc(nm(by(cfg.slots[s.k].pid)))).join(', ')}</p>`:''}
  <button class="btn gold wide" data-a="ladd" data-l="${L.id}"${lines.length?'':' disabled'}>${ic('bag')}${t(lines.length?'lAdd':'lNone')}</button>
-  ${lines.length?`<a class="btn line wide" href="#/fit/${L.id}">${fit5()} ↗</a>`:""}${lines.length?tga(t('qLook',{n:nm(L)})+'\n'+lines.map((l,i)=>(i+1)+'. '+fmt5(l)+' · '+fmtR(lineSum(l))).join('\n')+'\n'+t('total')+' · '+fmtR(tt),'lnk',ic('tg')+t('lAsk')):''}
+  ${lines.length?`<a class="btn line wide" href="#/fit/${L.id}">${fit5()} ↗</a>`:""}${lines.length?tga(t('qLook',{n:nmL7(L)})+'\n'+lines.map((l,i)=>(i+1)+'. '+fmt5(l)+' · '+fmtR(lineSum(l))).join('\n')+'\n'+t('total')+' · '+fmtR(tt),'lnk',ic('tg')+t('lAsk')):''}
  <button class="lnk" data-a="lreset" data-l="${L.id}">${t('lReset')}</button>`}
 function vLook(id){const L=lookBy(id);if(!L)return vNotFound();const cfg=lcfg(id),tt=totals(lookLines(id));
  return `<section class="page dark">${ptopo(15)}<div class="wrap lk">
@@ -600,7 +599,7 @@ function lineEditor(l){const p=by(l.pid),k=keyOf(l);
 function lineHTML(l){const p=by(l.pid),k=keyOf(l),r=priceOf(p,l.vid),ed=S.editKey===k;
  return `<li class="ln" data-key="${esc(k)}"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(lineThumb(l),'t','')}</a>
  <div class="ln-b"><a class="ln-n" href="#/p/${p.id}">${esc(nm(p))}</a><p class="ln-v">${variantText(l)}</p>
-  <p class="ln-u">${fmtR(r)}${r.min!==r.max?' · '+t('mToConfirm'):''}</p>
+  <p class="ln-u">${fmtR(r)}${r.min!==r.max?' · '+t('mToConfirm'):''}</p>${lineOut(l)?`<p class="hint warn">${t('lnOut')}</p>`:''}
   <div class="ln-c"><div class="qty" role="group" aria-label="${t('mQty')}"><button data-a="qty" data-d="-1" aria-label="${t('less')}"${l.qty<=1?' disabled':''}>${ic('minus')}</button><span aria-live="polite">${l.qty}</span><button data-a="qty" data-d="1" aria-label="${t('more')}"${l.qty>=20?' disabled':''}>${ic('plus')}</button></div><b class="ln-s">${fmtR(lineSum(l))}</b></div>
   <div class="ln-a"><button class="lnk" data-a="edit" aria-expanded="${ed}">${t(ed?'done':'edit')}</button><button class="lnk" data-a="rm">${t('remove')}</button></div>
   ${ed?lineEditor(l):''}</div></li>`}
@@ -640,6 +639,7 @@ const curOrder=()=>Object.assign({},S.order,{lines:S.cart});
 function orderBody(){const o=curOrder(),text=orderText(o,S.share),long=tgLink(text).length>TG_MAX_URL;
  return `<label class="tgl"><input type="checkbox" data-i="share"${S.share?' checked':''}><span>${t('odShare')}</span></label>
  ${window.BILCEE_BOT?`<button class="btn gold" data-a="bot6" ${botBusy||(botSent&&botSent.key===okey6())?'disabled':''}>${botSent&&botSent.key===okey6()?(S.lang==='ru'?'Отправлено':'Yuborildi')+' · '+esc(botSent.ref):(S.lang==='ru'?'Отправить заказ в магазин':'Buyurtmani do‘konga yuborish')}</button>`:''}
+ ${botSent&&botSent.key===okey6()?trackHTML6():''}
  <pre class="msg" id="odmsg" tabindex="0" aria-label="${t('odMsgA')}">${esc(text)}</pre>
  ${long?`<p class="hint warn">${t('odLong')}</p>`:''}
  <div class="acts"><a class="btn gold" id="odtg" href="${esc(tgLink(long?'':text))}" target="_blank" rel="noopener" data-a="tgorder">${ic('tg')}${t('tgGo')}</a><button class="btn dark" data-a="copyorder">${ic('copy')}${t('tgCopy')}</button></div>
@@ -660,7 +660,7 @@ function vManager(){const lines=S.cart.length?S.cart:MGR_SAMPLE,st=S.mgr.status;
  return `<section class="page cream"><div class="wrap mg">
  <div class="mg-tx"><p class="tag">${t('mgrTag')}</p><h1 class="S">${t('mgrH')}</h1><p class="lead">${t('mgrP')}</p>
   <ul class="ticks">${[1,2,3,4,5].map(i=>`<li>${ic('check')}${t('mgrB'+i)}</li>`).join('')}</ul>
-  <p class="hint">${t('mgrHyp')}</p>
+  <p class="hint">${t('mgrHyp')}</p><p><a class="btn dark" href="owner.html" target="_blank" rel="noopener">${tr5('Admin sahifasini ochish','Открыть страницу администратора')}</a></p>
   <h2 class="S">${t('mgrNextH')}</h2><ol class="steps">${[1,2,3,4].map(i=>`<li>${t('mgrN'+i)}</li>`).join('')}</ol></div>
  <div class="phone" aria-label="${t('tgH')}"><div class="phone-h"><span class="ava">B</span><div><b>BILCEE · ${t('mgrBot')}</b><small>${t('mgrSim')}</small></div></div>
   <div class="phone-b"><div class="bub"><b>${t('tgNew')} № 1042 <small>(${t('mgrExample')})</small></b><pre>${esc(orderText(o,true).split('\n').slice(4,-2).join('\n'))}</pre>
@@ -712,7 +712,7 @@ function vStylist(){const st=S.sty,step=st.step;
    <p class="tot"><span>${t('total')}</span><b>${fmtR(r.tt)}</b></p>
    ${r.over?`<p class="hint warn">${t('styOver',{n:money(r.over)})}</p>`:''}
    <p class="hint">${!any?t('stySzNone'):bad.length?t('stySzBad')+': '+bad.map(s=>esc(nm(by(cfg.slots[s.k].pid)))).join(', '):t('stySzOk')}</p>
-   <div class="acts"><a class="btn dark" href="#/look/${L.id}">${t('lCustom')}</a>${tga(t('qLook',{n:nm(L)}),'btn line dk',ic('tg')+t('lAsk'))}</div></div></article>`}).join('')}</div>`:
+   <div class="acts"><a class="btn dark" href="#/look/${L.id}">${t('lCustom')}</a>${tga(t('qLook',{n:nmL7(L)}),'btn line dk',ic('tg')+t('lAsk'))}</div></div></article>`}).join('')}</div>`:
   `<p>${t('styNoneP')}</p><a class="btn dark" href="#/looks">${t('allLooks')}</a>`}
   <p class="more"><button class="lnk" data-a="styreset">${t('styAgain')}</button> · <button class="lnk" data-a="sizes" data-tab="mine">${t('mySizes')}</button></p>`}
  return `<section class="page cream"><div class="wrap sty"><header class="ph1"><h1 class="S">${t('styH')}</h1><p>${t('styLead')}</p></header><div class="sty-b" id="styb">${body}</div></div></section>${footer()}`}
@@ -980,7 +980,7 @@ function cartChanged(){updCounts();const r=parse();
  if(r.a==='checkout'||r.a==='order'){if(!S.cart.length)render({keep:true});else{$('#cosum').innerHTML=sumHTML();if(r.a==='order'&&$('#odbody'))$('#odbody').innerHTML=orderBody()}}
  if(r.a==='manager')render({keep:true})}
 function openCart(op){S.editKey=null;$('#cart').innerHTML=cartHTML();OV.open('ov-cart',op)}
-function updProduct(p,gal){keepFocus(()=>{if(gal){$('#pgal').innerHTML=galleryHTML(p);initGallery()}$('#ppanel').innerHTML=panelHTML(p);$('#buybar').innerHTML=buybarHTML(p)})}
+function updProduct(p,gal){keepFocus(()=>{if(gal){$('#pgal').innerHTML=galleryHTML(p);initGallery()}$('#ppanel').innerHTML=panelHTML(p);$('#buybar').innerHTML=buybarHTML(p);const r6=$('#rec6');if(r6&&gal)r6.innerHTML=recHTML(p)})}
 function updLook(id,photo){const L=lookBy(id),cfg=lcfg(id),r=parse();if(r.a==='look'){cfg.edited=true;const count=lookLines(id).length;$('#show5').hidden=!count;$('#lkbar button').disabled=!count}save();
  if(r.a===''){$('#sigph').innerHTML=lookPhoto(L,cfg,false);return}
  if(r.a!=='look'||r.b!==id)return;
@@ -1259,13 +1259,241 @@ ACT.bot6=async el=>{
  const ref='B-'+pendingOrder.id.slice(0,5).toUpperCase();
  botBusy=true;el.disabled=true;
  try{
-  const items=o.lines.map(l=>{const p=by(l.pid);return {n:nm(p),m:p.models?modelName(p,l.vid):'',c:colName(l.color),s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
+  const items=o.lines.map(l=>{const p=by(l.pid);return {pid:p.id,cv:vOf(p,l.color,l.vid),n:nm(p),a:artOf(p),m:p.models?modelName(p,l.vid):'',c:colName(l.color),s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
   const row={id:pendingOrder.id,ref,lang:S.lang==='ru'?'ru':'uz',name:o.name,phone:o.phoneShow||o.phone,method:o.method==='pickup'?'pickup':'delivery',address:o.method==='pickup'?'':(o.address||''),comment:o.comment||'',pin:null,items,total:fmtR(totals(o.lines))};
   const res=await fetch(A.u+'/rest/v1/bl_orders',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
   if(!res.ok&&res.status!==409)throw Error();
-  botSent={key,ref};el.textContent=(S.lang==='ru'?'Отправлено':'Yuborildi')+' · '+ref;toast(el.textContent)
+  botSent={key,ref,ph4:String(o.phoneShow||o.phone||'').replace(/\D/g,'').slice(-4),st:'new'};el.textContent=(S.lang==='ru'?'Отправлено':'Yuborildi')+' · '+ref;toast(el.textContent);STK.off=false;loadStock();trackOrder6();const b=$('#odbody');if(b)keepFocus(()=>{b.innerHTML=orderBody()},b)
  }catch(e){toast(S.lang==='ru'?'Отправка не подтверждена. Свяжитесь через Telegram.':'Yuborish tasdiqlanmadi. Telegram orqali bog‘laning.');el.disabled=false}
  finally{botBusy=false}
 };
+/*V6*/
+/* ================= V6 · ORDER STATUS FOR THE CUSTOMER ================= */
+Object.assign(T.ru,{trH:'Заказ {r} принят',trP:'Администратор магазина скоро позвонит, чтобы подтвердить заказ. Статус обновляется здесь сам.',
+ tr_new:'Принят',tr_called:'Подтверждён',tr_packed:'Упакован',tr_shipped:'В пути',tr_delivered:'Доставлен',tr_cancelled:'Отменён',trCancel:'Заказ отменён. Если это ошибка, напишите нам в Telegram.'});
+Object.assign(T.uz,{trH:'{r} buyurtma qabul qilindi',trP:"Do'kon admini buyurtmani tasdiqlash uchun tez orada qo'ng'iroq qiladi. Holat shu yerda o'zi yangilanadi.",
+ tr_new:'Qabul qilindi',tr_called:'Tasdiqlandi',tr_packed:'Qadoqlandi',tr_shipped:"Yo'lda",tr_delivered:'Yetkazildi',tr_cancelled:'Bekor qilindi',trCancel:"Buyurtma bekor qilindi. Xato bo'lsa, Telegramda yozing."});
+const TR6=['new','called','packed','shipped','delivered'];
+function trackHTML6(){const st=botSent.st==='accepted'?'called':botSent.st,i=TR6.indexOf(st);
+ return `<div class="notice trk6" role="status" aria-live="polite"><b>${esc(t('trH',{r:botSent.ref}))}</b><p>${t(st==='cancelled'?'trCancel':'trP')}</p>
+ ${st==='cancelled'?'':`<ol class="trk">${TR6.map((k,j)=>`<li class="${j<i?'done':j===i?'now':''}">${t('tr_'+k)}</li>`).join('')}</ol>`}</div>`}
+let trT6=null;
+async function trackOrder6(){clearTimeout(trT6);const A=window.BL_API;if(!A||!botSent)return;
+ try{const r=await fetch(A.u+'/rest/v1/rpc/bl_order_status',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json'},body:JSON.stringify({p_ref:botSent.ref,p_phone4:botSent.ph4})});
+  if(r.ok){const a=await r.json(),row=Array.isArray(a)&&a[0];if(row&&row.status&&row.status!==botSent.st){botSent.st=row.status;const b=$('#odbody');if(b)keepFocus(()=>{b.innerHTML=orderBody()},b);if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}}}}catch(e){}
+ if(botSent&&!['delivered','cancelled'].includes(botSent.st))trT6=setTimeout(trackOrder6,document.hidden?10000:4000)}
+
+/* ================= V6 · STOCK, NOTIFY, RECOMMENDATIONS =================
+   Stock is demo data generated below. When the Supabase RPC bl_stock_all exists
+   (the shop's CRM mirror), it replaces the demo numbers and is re-read every 4 s. */
+Object.assign(T.ru,{stLow:'Мало',stOut:'Нет',stLegend:'Зачёркнутый размер закончился: нажмите на него, и мы сообщим, когда он появится.',
+ eSoldOut:'Этот размер закончился. Выберите другой или нажмите на него, чтобы узнать о поступлении.',eSoldNow:'Выбранный размер только что закончился.',
+ ntH:'Сообщить о поступлении',ntP:'{p}, размер {s}: сейчас нет в наличии. Оставьте контакт, и магазин напишет, когда размер появится.',
+ ntName:'Имя',ntContact:'Телефон или Telegram',ntPh:'+998 90 123 45 67 или @username',ntSend:'Сообщите мне',
+ ntOkH:'Готово',ntOk:'Когда {p} в размере {s} появится, магазин напишет вам: {c}.',ntAsked:'Вы уже ждёте этот размер. Мы сообщим.',
+ eContact:'Укажите телефон (+998…) или Telegram (@username).',ntBack:'Назад к размерам',notifyA:'{s}: нет в наличии, сообщить о поступлении',
+ recLook:'Дополните образ',recLookOpen:'Открыть образ',recSim:'Похожие',recPop:'Часто покупают',
+ qaAdd:'Добавить в корзину',qaPick:'Выберите размер: вещь сразу попадёт в корзину.',qaOpen:'Открыть вещь',qaModel:'Сначала выберите модель на странице вещи.',
+ galWorn:'Образ целиком',lnOut:'Этот размер закончился. Измените размер или удалите вещь.',cartOut:'В корзине есть размер, которого нет в наличии.',
+ badgeLow:'Осталось мало',badgeOut:'Нет в наличии'});
+Object.assign(T.uz,{stLow:'Oz qoldi',stOut:'Tugagan',stLegend:"Ustidan chizilgan o'lcham tugagan: ustiga bosing, kelganda xabar beramiz.",
+ eSoldOut:"Bu o'lcham tugagan. Boshqasini tanlang yoki kelganda xabar olish uchun ustiga bosing.",eSoldNow:"Tanlangan o'lcham hozirgina tugadi.",
+ ntH:'Kelganda xabar bering',ntP:"{p}, {s} o'lcham hozir yo'q. Kontaktingizni qoldiring, o'lcham kelganda do'kon sizga yozadi.",
+ ntName:'Ismingiz',ntContact:'Telefon yoki Telegram',ntPh:'+998 90 123 45 67 yoki @username',ntSend:'Menga xabar bering',
+ ntOkH:'Tayyor',ntOk:"{p} {s} o'lchamda kelganda do'kon sizga yozadi: {c}.",ntAsked:"Bu o'lchamni kutyapsiz. Kelganda xabar beramiz.",
+ eContact:'Telefon (+998…) yoki Telegram (@username) kiriting.',ntBack:"O'lchamlarga qaytish",notifyA:"{s}: tugagan, kelganda xabar berish",
+ recLook:"Obrazni to'ldiring",recLookOpen:'Obrazni ochish',recSim:"Shunga o'xshash",recPop:"Ko'pchilik oladi",
+ qaAdd:"Savatga qo'shish",qaPick:"O'lchamni tanlang: kiyim darrov savatga tushadi.",qaOpen:'Kiyimni ochish',qaModel:'Avval kiyim sahifasida modelni tanlang.',
+ galWorn:"To'liq obraz",lnOut:"Bu o'lcham tugadi. O'lchamni o'zgartiring yoki olib tashlang.",cartOut:"Savatda tugagan o'lcham bor.",
+ badgeLow:'Oz qoldi',badgeOut:'Tugagan'});
+I.bell='<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>';
+
+const STK={m:{},src:'demo',off:false,poll:null};
+const skey=(pid,v,s)=>pid+'|'+(v||'')+'|'+s;
+const vOf=(p,color,vid)=>p.models?(vid||''):(color||'');
+function hash6(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+/* demo numbers: most sizes 3–8, one size low and one sold out in most colours; two items with only 1–2 left per size */
+const FEW6=['chelsi'];
+function demoStock(){P.forEach(p=>{const vs=p.models?p.models.map(m=>m.id):(p.colors.length?p.colors:['']);
+ vs.forEach((v,vi)=>{const sz=p.models?p.sizes:sizesOf(p,v),h=hash6(p.id+'|'+v),out=vi%3!==2?sz[h%sz.length]:null,low=sz[(h>>>7)%sz.length];
+  sz.forEach(s=>{let q=3+hash6(p.id+v+s)%6;if(FEW6.includes(p.id))q=1+hash6(s+v+p.id)%2;if(s===low)q=1+(h>>>11)%2;if(s===out)q=0;STK.m[skey(p.id,v,s)]=q})})})}
+demoStock();
+function qtyOf(p,v,s){if(p.models&&!v)return null;const q=STK.m[skey(p.id,v,s)];return q==null?null:q}
+function stOf(p,v,s){const q=qtyOf(p,v,s);return q==null?'ok':q<=0?'out':q<=2?'low':'ok'}
+const totalOf=p=>Object.keys(STK.m).filter(k=>k.startsWith(p.id+'|')).reduce((a,k)=>a+STK.m[k],0);
+function badgeOf(p){const ks=Object.keys(STK.m).filter(k=>k.startsWith(p.id+'|'));if(!ks.length)return '';
+ if(ks.every(k=>STK.m[k]<=0))return 'out';const av=ks.filter(k=>STK.m[k]>0);return av.reduce((a,k)=>a+STK.m[k],0)/av.length<=2?'low':''}
+async function loadStock(){const A=window.BL_API;if(!A||STK.off)return;
+ try{const r=await fetch(A.u+'/rest/v1/rpc/bl_stock_all',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok){STK.off=true;return}const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
+  const m={};rows.forEach(x=>{if(x&&by(x.pid))m[skey(x.pid,x.color,x.size)]=Math.max(0,Number(x.qty)|0)});
+  const changed=JSON.stringify(m)!==JSON.stringify(STK.m);STK.m=m;STK.src='crm';
+  if(!STK.poll)STK.poll=setInterval(()=>{if(!document.hidden)loadStock()},4000);
+  if(changed)stockChanged()}catch(e){STK.off=true}}
+function stockChanged(){const r=parse();
+ if(r.a==='p'){const p=by(r.b);if(p){const sel=selOf(p);if(sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out'){sel.size='';sel.err='eSoldNow'}updProduct(p)}}
+ else if(r.a==='catalog'){const g=$('#gridwrap');if(g)g.innerHTML=gridHTML()}
+ if(OV.stack.includes('ov-cart'))keepFocus(()=>{$('#cart').innerHTML=cartHTML()},$('#cart'));
+ if(OV.stack.includes('ov-size')&&S.dlg&&(S.dlg.tab==='qa'))$('#sizedlg').innerHTML=sizeDlgHTML(S.dlg.tab,S.dlg.p)}
+const lineOut=l=>stOf(by(l.pid),vOf(by(l.pid),l.color,l.vid),l.size)==='out';
+
+/* size button used on the product page and in the quick-add sheet */
+function szBtn(p,v,s,o){const st=stOf(p,v,s),mine=S.sizes[p.sz]===s,ask=asked6(p.id,v,s);
+ if(st==='out')return `<button class="sz out${ask?' asked':''}" data-a="notify" data-id="${p.id}" data-v="${esc(v)}" data-s="${s}" aria-label="${esc(t('notifyA',{s}))}">${s}${ic('bell')}</button>`;
+ return `<button class="sz${o.on?' on':''}${mine?' mine':''}${st==='low'?' low':''}" data-a="${o.act}" data-id="${p.id}" data-s="${s}"${o.v!=null?` data-v="${esc(o.v)}"`:''} aria-pressed="${!!o.on}">${s}${st==='low'?`<small>${t('stLow')}</small>`:mine?`<small>${t('yours')}</small>`:''}</button>`}
+
+/* "Kelganda xabar bering": kept on this phone and sent to bl_notify when the server has it */
+const NKEY='bilcee-notify-1';
+function asked6(pid,v,s){const a=LS.get(NKEY)||[];return Array.isArray(a)&&a.some(x=>x&&x.pid===pid&&x.v===v&&x.s===s)}
+function ntHTML(d){const p=by(d.p),what=nm(p)+(d.v&&!p.models?' ('+colName(d.v).toLowerCase()+')':d.v&&p.models?' ('+modelName(p,d.v)+')':'');
+ const head=`<header class="dr-h"><h2 class="S" id="size-h">${t(d.ok?'ntOkH':'ntH')}</h2><button class="xbtn" data-a="ovclose" aria-label="${t('close')}">${ic('x')}</button></header>`;
+ if(d.ok)return head+`<div class="dlg-b"><p>${ic('bell')} ${esc(t('ntOk',{p:what,s:d.s,c:d.ok}))}</p><div class="acts"><button class="btn dark" data-a="ovclose">${t('done')}</button>${d.back?`<button class="lnk" data-a="ntback">${t('ntBack')}</button>`:''}</div></div>`;
+ const already=asked6(p.id,d.v,d.s);
+ return head+`<div class="dlg-b nt6"><div class="nt-p"><span class="ph">${pimg(lineThumb({pid:p.id,color:p.models?'':d.v,vid:p.models?d.v:''}),'t','')}</span><p>${esc(t('ntP',{p:what,s:d.s}))}</p></div>
+ ${already?`<p class="hint">${t('ntAsked')}</p>`:''}
+ <div class="f"><label for="ntn">${t('ntName')}</label><input id="ntn" autocomplete="name" value="${esc(d.name||S.draft&&S.draft.name||'')}"></div>
+ <div class="f${d.err?' bad':''}"><label for="ntc">${t('ntContact')}</label><input id="ntc" inputmode="text" autocomplete="tel" placeholder="${esc(t('ntPh'))}" value="${esc(d.contact||'')}"${d.err?' aria-invalid="true" aria-describedby="nterr"':''}></div>
+ <p class="err" id="nterr" role="alert"${d.err?'':' hidden'}>${d.err?t(d.err):''}</p>
+ <div class="acts"><button class="btn dark" data-a="ntsend">${ic('bell')}${t('ntSend')}</button>${d.back?`<button class="lnk" data-a="ntback">${t('ntBack')}</button>`:''}</div></div>`}
+
+/* quick-add sheet ("+"): pick a size, the item goes straight into the bag */
+function qaHTML(pid){const p=by(pid),d=S.dlg,color=d.c&&p.colors.includes(d.c)?d.c:(p.colors[0]||''),v=vOf(p,color,'');
+ const im=(p.ph&&p.ph[color]&&p.ph[color][0])!=null?p.ph[color][0]:cardImgs(p)[0];
+ return `<header class="dr-h"><h2 class="S" id="size-h">${t('qaAdd')}</h2><button class="xbtn" data-a="ovclose" aria-label="${t('close')}">${ic('x')}</button></header>
+ <div class="dlg-b qas6"><div class="nt-p"><span class="ph">${pimg(im,'t','')}</span><p><b>${esc(nm(p))}</b><br>${fmtR(priceOf(p))}</p></div>
+ ${p.models?`<p>${t('qaModel')}</p><div class="acts"><a class="btn dark" href="#/p/${p.id}" data-a="ovclose">${t('qaOpen')}</a></div>`:`
+ ${p.colors.length?`<fieldset class="fld"><legend>${t('color')}: <b>${colName(color)}</b></legend><div class="sws sm">${p.colors.map(c=>`<button class="swb${color===c?' on':''}" data-a="qacol" data-c="${c}" aria-pressed="${color===c}" aria-label="${esc(colName(c))}" title="${esc(colName(c))}" style="--c:${COL[c].hex}"><span></span></button>`).join('')}</div></fieldset>`:''}
+ <fieldset class="fld"><legend>${t('size')}</legend><div class="szs">${sizesOf(p,color).map(s=>szBtn(p,v,s,{act:'qasz',v:color})).join('')}</div></fieldset>
+ <p class="hint">${t('qaPick')} ${t('stLegend')}</p><div class="acts"><a class="lnk" href="#/p/${p.id}" data-a="ovclose">${t('qaOpen')}</a></div>`}</div>`}
+const _sizeDlg6=sizeDlgHTML;
+sizeDlgHTML=function(tab,pid){if(tab==='qa')return qaHTML(pid);if(tab==='nt')return ntHTML(S.dlg);return _sizeDlg6(tab,pid)};
+
+function openQA(pid,color,op){S.dlg={tab:'qa',p:pid,c:color||''};$('#sizedlg').innerHTML=sizeDlgHTML('qa',pid);if(!OV.stack.includes('ov-size'))OV.open('ov-size',op)}
+function validContact(v){const s=String(v||'').trim();if(/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s))return s[0]==='@'?s:'@'+s;const ph=normPhone(s);return ph.ok?ph.show:''}
+Object.assign(ACT,{
+ qa(el,e){if(e)e.preventDefault();openQA(el.dataset.id,el.dataset.c,el)},
+ qacol(el){S.dlg.c=el.dataset.c;keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('qa',S.dlg.p)},$('#sizedlg'))},
+ qasz(el){const p=by(el.dataset.id),color=el.dataset.v||'';if(stOf(p,color,el.dataset.s)==='out')return;
+  if(!cartAdd([{pid:p.id,vid:'',color,size:el.dataset.s,qty:1}]))return toast(t('eCombo'));
+  OV.close("ov-size");updCounts();toast(t('added')+': '+nm(p)+', '+el.dataset.s,{a:'cart',l:t('cart')})},
+ notify(el){const back=OV.stack.includes('ov-size')&&S.dlg&&S.dlg.tab==='qa'?{tab:'qa',p:S.dlg.p,c:S.dlg.c}:null;
+  S.dlg={tab:'nt',p:el.dataset.id,v:el.dataset.v||'',s:el.dataset.s,back};$('#sizedlg').innerHTML=sizeDlgHTML('nt');
+  if(!OV.stack.includes('ov-size'))OV.open('ov-size',el);else{const f=$('#ntn');if(f)f.focus({preventScroll:true})}},
+ ntback(){const b=S.dlg.back;if(!b)return OV.close();S.dlg=b;keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('qa',b.p)},$('#sizedlg'))},
+ ntsend(){const d=S.dlg,name=($('#ntn').value||'').trim().slice(0,60),c=validContact($('#ntc').value);d.name=name;d.contact=$('#ntc').value;
+  if(!c){d.err='eContact';keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('nt')},$('#sizedlg'));$('#ntc').focus();return}
+  const a=(LS.get(NKEY)||[]).filter(x=>x&&typeof x==='object').slice(-30);a.push({pid:d.p,v:d.v,s:d.s,name,contact:c,lang:S.lang,at:Date.now()});LS.set(NKEY,a);
+  const A=window.BL_API;if(A)fetch(A.u+'/rest/v1/bl_notify',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({pid:d.p,color:d.v,size:d.s,name,contact:c,lang:S.lang==='ru'?'ru':'uz'})}).catch(()=>{});
+  d.err='';d.ok=c;keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('nt')},$('#sizedlg'))}
+});
+/* product page: the bag button guards stock; the sticky bar opens the size sheet when no size is chosen */
+const _add6=ACT.add;
+ACT.add=(el,e)=>{const p=by(el.dataset.id),sel=selOf(p);
+ if(!sel.size&&!p.models&&el.closest('#buybar'))return openQA(p.id,sel.color,el);
+ if(sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out'){sel.err='eSoldOut';sel.size='';return updProduct(p)}
+ return _add6(el,e)};
+/* checkout and Telegram sending refuse a sold-out line */
+['bot6','tgorder'].forEach(k=>{const f=ACT[k];ACT[k]=(el,e)=>{if(S.cart.some(lineOut)){toast(t('cartOut'));return openCart(el)}return f(el,e)}});
+
+/* recommendations: complete the look, same kind first, then what most people buy */
+function lookFor6(p,color){const l=p.lk&&p.lk[color]&&p.lk[color][1];return (l&&lookBy(l))||LOOKS.find(L=>L.slots.some(s=>s.pid===p.id))||null}
+function qaCard(p,color){const im=(color&&p.ph&&p.ph[color]&&p.ph[color][0]!=null)?p.ph[color][0]:cardImgs(p)[0];
+ return `<article class="card qc"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(im,'t','')}</a>
+ <button class="qa6" data-a="qa" data-id="${p.id}" data-c="${color||''}" aria-label="${esc(t('qaAdd')+': '+nm(p))}">${ic('plus')}</button>
+ <div class="ci"><h3><a href="#/p/${p.id}">${esc(nm(p))}</a></h3><p class="pr">${fmtR(priceOf(p))}</p>${color?`<p class="sw"><i style="background:${COL[color].hex}"></i><span>${colName(color)}</span></p>`:''}</div></article>`}
+function recHTML(p){const sel=selOf(p),L=lookFor6(p,sel.color),out=[];
+ if(L){const items=L.slots.filter(s=>s.pid!==p.id).map(s=>qaCard(by(s.pid),s.color));
+  if(items.length)out.push(`<div class="wrap rel rec6">${hd(t('recLook'),`<a class="lnk" href="#/look/${L.id}">${t('recLookOpen')}: ${esc(nm(L))} ${ic('arr')}</a>`)}<div class="rrow">${items.join('')}</div></div>`)}
+ const shared=x=>x.colors.filter(c=>p.colors.includes(c)).length;
+ const sim=P.filter(x=>x.id!==p.id&&x.cat===p.cat).sort((a,b)=>shared(b)-shared(a)||Math.abs(a.price-p.price)-Math.abs(b.price-p.price)).slice(0,8);
+ const used=new Set([p.id,...sim.map(x=>x.id),...(L?L.slots.map(z=>z.pid):[])]);
+ const pop=P.filter(x=>!used.has(x.id)).sort((a,b)=>a.o-b.o).slice(0,8);
+ if(sim.length)out.push(`<div class="wrap rel">${hd(t('recSim'))}<div class="rrow">${sim.map(x=>qaCard(x,'')).join('')}</div></div>`);
+ if(pop.length)out.push(`<div class="wrap rel">${hd(t('recPop'))}<div class="rrow">${pop.map(x=>qaCard(x,'')).join('')}</div></div>`);
+ return out.join('')}
+/* a saved size that is sold out is never pre-selected; looks drop sold-out sizes before adding */
+const _selOf6=selOf;selOf=function(p){const n=!S.sel[p.id],sel=_selOf6(p);if(n&&sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out')sel.size='';return sel};
+const _ladd6=ACT.ladd;ACT.ladd=(el,e)=>{const c=lcfg(el.dataset.l);Object.values(c.slots).forEach(v=>{if(v.on&&v.size&&stOf(by(v.pid),v.color,v.size)==='out')v.size=''});return _ladd6(el,e)};
+/* first stock read; polling starts only if the server answers */
+setTimeout(loadStock,1200);
+
+/*V7*/
+/* ================= V7 · BROWSING TOUCHES (Session C) ================= */
+/* demo article codes until the shop's CRM codes arrive */
+const ART7={puxovik:'BL-101',zip:'BL-102',sviter:'BL-201',jinsi:'BL-301',loafer:'BL-401',chelsi:'BL-402'};
+const artOf=p=>(p&&ART7[p.id])||'';
+const lookNo=L=>LOOKS.indexOf(L)+1;
+const nmL7=L=>'№'+lookNo(L)+' '+nm(L);
+/* "new" = the newest posts in the shop's channel: the puffer and the fur slip-ons */
+const NEW7=new Set(['puxovik','loafer']);
+const S7={big:false,io:false};try{S7.big=localStorage.getItem('bilcee-grid-1')==='big'}catch(e){}
+Object.assign(T.ru,{art7:'Артикул',new7:'Новинка',grid7:'Крупные фото',pop7:'Быстрый поиск',lno7:'Образ №{k}',
+ inst7:'Есть ли в магазине?',instPick7:'Выберите модель, и мы покажем, какие размеры есть в магазине.',instHas7:'есть',instFew7:'осталось {q}',instOut7:'нет',instNum7:'{q} шт.',
+ instP7:'Можно примерить в магазине: {a}, ежедневно {o}–{c}.',instDemo7:'Остатки показаны для демонстрации.',
+ seen7:'Вы смотрели',fit7:'Подойдёт к этому',later7:'Куплю позже',laterT7:'Перенесено в «Избранное»',tile7:'Смотреть образ'});
+Object.assign(T.uz,{art7:'Artikul',new7:'Yangi',grid7:'Katta rasmlar',pop7:'Tez qidirish',lno7:'Obraz №{k}',
+ inst7:"Do'konda bormi?",instPick7:"Modelni tanlang, do'konda qaysi o'lchamlar borligini ko'rsatamiz.",instHas7:'bor',instFew7:'{q} ta qoldi',instOut7:"yo'q",instNum7:'{q} ta',
+ instP7:"Do'konda kiyib ko'rish mumkin: {a}, har kuni {o}–{c}.",instDemo7:"Qoldiq namoyish uchun ko'rsatilgan.",
+ seen7:"Siz ko'rgan kiyimlar",fit7:'Bunga mos keladi',later7:'Keyinroq olaman',laterT7:"«Saqlanganlar»ga o'tkazildi",tile7:"Obrazni ko'rish"});
+I.sq7='<rect x="5" y="5" width="14" height="14"/>';
+const POP7={uz:['puxovik','kurtka','sviter','jinsi','chelsi'],ru:['пуховик','куртка','свитер','джинсы','челси']};
+
+/* catalogue: "new" label, a look tile inside the grid, big-photo toggle, popular searches */
+const _card7=card;card=function(p){let h=_card7(p);
+ if(!badgeOf(p)&&NEW7.has(p.id))h=h.replace('</a>',`<span class="bdg6 new7">${t('new7')}</span></a>`);return h};
+function tile7(L){const cfg=lcfg(L.id),tt=totals(lookLines(L.id));
+ const ph=L.img!=null?pimg(L.img,'m',''):L.slots.map(s=>pimg(lineThumb(cfg.slots[s.k]),'t','')).join('');
+ return `<a class="tile7${L.img!=null?'':' combo'}" href="#/look/${L.id}" data-cur="${x('open')}"><span class="ph">${ph}</span>
+ <span class="t7"><i>${t('lno7',{k:lookNo(L)})}</i><b class="S">${esc(nm(L))}</b><small>${L.slots.filter(s=>cfg.slots[s.k].on).map(s=>esc(nm(by(cfg.slots[s.k].pid)))).join(' · ')}</small><span class="lc-p">${fmtR(tt)}</span><span class="lnk">${t('tile7')} ${ic('arr')}</span></span></a>`}
+const _grid7=gridHTML;gridHTML=function(){const h=_grid7(),list=filtered();
+ if(list.length<3)return h;const ids=new Set(list.map(p=>p.id));
+ const ls=LOOKS.filter(L=>L.slots.some(s=>ids.has(s.pid))).sort((a,b)=>(b.img!=null)-(a.img!=null));if(!ls.length)return h;
+ const cards=list.map(card),out=[];cards.forEach((c,i)=>{out.push(c);if((i+1)%6===0&&i<cards.length-1&&ls[(i+1)/6-1])out.push(tile7(ls[(i+1)/6-1]))});
+ if(list.length<7)out.push(tile7(ls[0]));
+ return h.replace(cards.join(''),out.join(''))};
+const _vCat7=vCatalog;vCatalog=function(){const f=S.filters;let h=_vCat7();
+ h=h.replace('<label class="sort">',`<button class="fbtn g7" data-a="grid7" aria-pressed="${S7.big}" aria-label="${esc(t('grid7'))}" title="${esc(t('grid7'))}">${ic(S7.big?'grid':'sq7')}</button><label class="sort">`);
+ h=h.replace('<div id="gridwrap">',`<div class="pop7"${f.q?' hidden':''}><span>${t('pop7')}:</span>${POP7[S.lang==='ru'?'ru':'uz'].map(q=>`<button class="chip" data-a="q7" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div><div id="gridwrap"${S7.big?' class="big"':''}>`);
+ return h};
+ACT.grid7=el=>{S7.big=!S7.big;try{localStorage.setItem('bilcee-grid-1',S7.big?'big':'')}catch(e){}
+ const g=$('#gridwrap');if(g)g.classList.toggle('big',S7.big);el.setAttribute('aria-pressed',S7.big);el.innerHTML=ic(S7.big?'grid':'sq7')};
+ACT.q7=el=>{S.filters.q=el.dataset.q;save();render({keep:true})};
+
+/* product: article code, "is it in the store?", recently viewed */
+function inst7(p){const sel=selOf(p),v=vOf(p,sel.color,sel.vid);
+ if(p.models&&!sel.vid)return `<p>${t('instPick7')}</p>`;
+ const rows=sizesOf(p,sel.color).map(s=>{const q=qtyOf(p,v,s),st=stOf(p,v,s);
+  return `<li class="${st}${sel.size===s?' on':''}"><b>${s}</b><span>${st==='out'?t('instOut7'):q==null?t('instHas7'):st==='low'?t('instFew7',{q}):t('instNum7',{q})}</span></li>`}).join('');
+ return `<ul class="inst7">${rows}</ul><p>${t('instP7',{a:esc(BIZ.addr[S.lang]),o:BIZ.open,c:BIZ.close})}</p><p class="hint">${t('instDemo7')}</p>`}
+const _panel7=panelHTML;panelHTML=function(p){let h=_panel7(p);
+ h=h.replace('</h1>',`</h1><p class="art7">${t('art7')}: <span>${artOf(p)}</span></p>`);
+ h=h.replace('<div class="acc">',`<div class="acc"><details class="in7"${S7.io?' open':''}><summary data-a="inst7">${ic('store')}${t('inst7')}</summary>${inst7(p)}</details>`);
+ return h};
+ACT.inst7=el=>{const d=el.parentElement;S7.io=!d.open};
+const _vProd7=vProduct;vProduct=function(id){let h=_vProd7(id);const p=by(id);if(!p)return h;
+ const seen=S.recent.filter(x=>x!==id).map(by).filter(Boolean).slice(0,8);
+ if(seen.length)h=h.replace('</section><div class="buybar"',`<div class="wrap rel">${hd(t('seen7'))}<div class="rrow">${seen.map(x=>qaCard(x,'')).join('')}</div></div></section><div class="buybar"`);
+ return h};
+
+/* look numbers (Obraz №1, №2; easy to remove) */
+const _lcard7=lookCard;lookCard=function(L){return _lcard7(L).replace('<span class="lc-t">',`<span class="lc-t"><i class="lno7">${t('lno7',{k:lookNo(L)})}</i>`)};
+const _vLook7=vLook;vLook=function(id){const L=lookBy(id);let h=_vLook7(id);if(L)h=h.replace('<h1 class="S">',`<p class="lno7">${t('lno7',{k:lookNo(L)})}</p><h1 class="S">`);return h};
+
+/* order texts carry the article code */
+const _lineText7=lineText;lineText=function(l,i){const p=by(l.pid),a=_lineText7(l,i).split('\n');a.splice(1,0,t('art7')+': '+artOf(p));return a.join('\n')};
+
+/* cart: "buy later" and one row that goes with what's in the cart */
+const _lineHTML7=lineHTML;lineHTML=function(l){return _lineHTML7(l).replace('<button class="lnk" data-a="rm">',`<button class="lnk" data-a="later7">${t('later7')}</button><button class="lnk" data-a="rm">`)};
+function fit7(){const inCart=new Set(S.cart.map(l=>l.pid)),seen=new Set(),out=[];
+ LOOKS.filter(L=>L.slots.some(s=>inCart.has(s.pid))).forEach(L=>L.slots.forEach(s=>{if(!inCart.has(s.pid)&&!seen.has(s.pid)){seen.add(s.pid);out.push([by(s.pid),s.color])}}));
+ return out.slice(0,6)}
+const _cartHTML7=cartHTML;cartHTML=function(){let h=_cartHTML7();if(!S.cart.length)return h;const f=fit7();
+ if(f.length)h=h.replace('<footer class="dr-f">',`<div class="fit7"><h3 class="S">${t('fit7')}</h3><div class="rrow">${f.map(([p,c])=>qaCard(p,c)).join('')}</div></div><footer class="dr-f">`);
+ return h};
+ACT.later7=el=>{const k=lineOf(el),r=cartRemove(k);if(!r)return;const pid=r.l.pid;if(!S.saved.includes(pid))S.saved=[pid,...S.saved].slice(0,40);S.editKey=null;save();cartChanged();chrome();toast(t('laterT7'))};
+/* the router holds the original view functions, so point it at the V7 versions */
+Object.assign(VIEWS,{catalog:vCatalog,p:vProduct,look:vLook});
+
 ACT.budget5=()=>{const f=$('#limit5');toEl(f);f.focus({preventScroll:true})};init();
 
