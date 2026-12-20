@@ -1,0 +1,207 @@
+@font-face{font-family:'Mubina Sign';font-style:normal;font-weight:500;font-display:swap;src:url(files/cinzel-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mubina Sign';font-style:normal;font-weight:600;font-display:swap;src:url(files/cinzel-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mubina Serif';font-style:normal;font-weight:500;font-display:swap;src:url(files/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mubina Serif';font-style:normal;font-weight:500;font-display:swap;src:url(files/cormorant-garamond-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Mubina Serif';font-style:italic;font-weight:500;font-display:swap;src:url(files/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mubina Serif';font-style:italic;font-weight:500;font-display:swap;src:url(files/cormorant-garamond-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Mubina Serif';font-style:normal;font-weight:600;font-display:swap;src:url(files/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mubina Serif';font-style:normal;font-weight:600;font-display:swap;src:url(files/cormorant-garamond-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Mubina Script';font-style:normal;font-weight:400;font-display:swap;src:url(files/great-vibes-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mubina Script';font-style:normal;font-weight:400;font-display:swap;src:url(files/great-vibes-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--serif:'Mubina Serif','Inter Tight',serif;--sign:'Mubina Sign','Mubina Serif',serif;
+ --lac:#100E0C;--lac2:#1B1814;--gold:#C9A24A;--gold-hi:#F1DC9C;--gold-lo:#8A6A2C;--ivory:#EDE3CC;--marble:#F3F1ED;--ink:#1D1A16;
+ --foil:linear-gradient(100deg,#7C5E25 0%,#F3DE9E 22%,#B38B3C 41%,#F7E7B4 60%,#8A6A2C 82%,#E2C77E 100%);
+ --bar:linear-gradient(180deg,#F7E7B4,#C9A24A 45%,#7C5E25 70%,#D8B868)}
+.mb-foil,.mb-word,.mb-new b,.mb-end-w{background:var(--foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- opening: the black wall with gold flutes, the MB ring drawing itself ---------- */
+.mo{position:absolute;inset:0;background:var(--lac);color:var(--ivory);overflow:hidden}
+.mo-room{position:absolute;inset:0;opacity:0}.mo-room img{width:100%;height:100%;object-fit:cover}
+.mo-door{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:
+ linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(201,162,74,.55) calc(100% - 1px)) 0 0/clamp(34px,7vw,64px) 100%,
+ linear-gradient(90deg,#050404,#1E1B17 32%,#0D0B09 62%,#030303) 0 0/clamp(34px,7vw,64px) 100%,#0A0908}
+.mo-door.l{left:0}.mo-door.r{right:0}
+.mo-door i{position:absolute;inset:0;background:linear-gradient(112deg,transparent 35%,rgba(255,226,150,.16) 48%,rgba(255,240,200,.05) 53%,transparent 62%);background-size:300% 100%;animation:mbsheen 6s linear infinite}
+.mo-door.l{box-shadow:inset -18px 0 30px rgba(0,0,0,.7)}.mo-door.r{box-shadow:inset 18px 0 30px rgba(0,0,0,.7)}
+.mo-dust{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.mo-c{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.mo-ring{width:min(58vw,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#15120E 58%,rgba(16,14,12,0) 71%);filter:drop-shadow(0 0 24px rgba(201,162,74,.22))}
+.mbr{width:100%;height:100%;display:block}.mbr-c{stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .25s}
+.mo-t{font:500 13px/1 var(--sign);letter-spacing:.42em;margin-right:-.42em;color:var(--gold)}
+.mo-b{display:flex;gap:10px;margin-top:min(8svh,56px)}
+.mo-b button{min-width:min(150px,40vw);min-height:52px;padding:10px 18px;border:1px solid rgba(201,162,74,.6);border-radius:999px;font:600 19px/1 var(--serif);color:var(--ivory);justify-content:center;background:rgba(16,14,12,.6);transition:background .3s,color .3s}
+.mo-b button:hover,.mo-b button:focus-visible{background:var(--foil);color:#15120E;outline:none}
+.mo-d{position:absolute;z-index:4;bottom:22px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(237,227,204,.6)}
+.gate.picked .gg{z-index:5;color:var(--gold-hi);font-family:var(--serif)}.gate.picked .mo-b{pointer-events:none}
+@keyframes mbsheen{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* ---------- home: always the shop's black lacquer ---------- */
+.mh,html.night .mh{background:var(--lac);color:var(--ivory);--dotbg:var(--lac);position:relative}
+.mh::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:url(media/grain.png);opacity:.055;mix-blend-mode:overlay}
+body[data-r=home]:not(.sc) #hd{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ivory)}
+.mh h2{font:500 clamp(34px,8vw,64px)/1.04 var(--serif);color:var(--ivory);letter-spacing:-.005em;text-wrap:balance}
+.mh p{max-width:62ch}
+.mb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1px solid rgba(201,162,74,.7);border-radius:999px;font:600 18px/1 var(--serif);color:var(--gold-hi);letter-spacing:.01em;transition:background .35s,color .35s,border-color .35s}
+.mb-btn:hover{background:rgba(201,162,74,.12)}
+.mb-btn.gold{background:var(--foil);background-size:160% 100%;color:#15120E;border-color:transparent;transition:background-position .6s}
+.mb-btn.gold:hover{background-position:100% 0}
+.mh a:focus-visible,.mh button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.mb-pr{display:flex;gap:8px;align-items:baseline;font:500 15px/1.2 var(--sign);color:var(--gold-hi)}
+.mb-pr s{color:rgba(237,227,204,.45);font-size:12.5px}.mb-pr small{font:500 12px var(--serif);color:rgba(237,227,204,.6)}.mb-pr i{font:italic 500 16px var(--serif);color:rgba(237,227,204,.7)}
+
+/* fluted gold wall: ribs of black lacquer with a gold line between them, a soft sheen moves along with the scroll */
+.mb-fl{--sh:-30%;position:absolute;inset:0;display:flex;overflow:hidden}
+.mb-fl i{flex:1 0 clamp(30px,6vw,60px);background:linear-gradient(90deg,#050404,#211D18 30%,#0E0C0A 62%,#020202);border-right:1px solid rgba(201,162,74,.5);box-shadow:inset -1px 0 0 rgba(255,236,180,.08)}
+.mb-fl::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 38%,rgba(255,226,150,.15) 49%,rgba(255,245,215,.05) 53%,transparent 62%);background-size:260% 100%;background-position:var(--sh) 0}
+
+/* ---------- hero: the shop's own photoshoot, a big serif title on it ---------- */
+.mb-hero{position:relative;height:min(76svh,760px);min-height:520px;overflow:hidden;background:#111;margin-top:calc(-1*var(--hh))}
+.mb-hp{position:absolute;inset:0;display:flex}
+.mb-hp img{flex:1 1 0;min-width:0;height:112%;object-fit:cover;object-position:50% 30%}
+.mb-hp2{display:none}
+.mb-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%);pointer-events:none}
+.mb-hc{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(26px,5vw,56px);color:#fff}
+.mh .mb-hc h1{font:500 clamp(54px,14vw,112px)/.92 var(--serif);letter-spacing:-.01em;color:#fff;max-width:7ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.mb-hc p{margin-top:12px;font-size:15.5px;color:rgba(255,255,255,.85)}
+.mb-go{display:inline-block;margin-top:16px;font:500 21px/1.3 var(--serif);color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.mb-go:hover{text-decoration-color:var(--gold-hi)}
+@media (min-width:900px){.mb-hero{height:min(92svh,900px)}.mb-hp2{display:block}.mb-hp img+img{border-left:1px solid rgba(201,162,74,.6)}}
+
+/* ---------- new arrivals: the engine's own product cards ---------- */
+.mb-new{padding:clamp(28px,5vw,60px) var(--gut) clamp(50px,8vw,90px);max-width:1320px;margin:0 auto}
+.mb-new-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;color:inherit;text-decoration:none}
+.mb-new-h svg{width:28px;height:28px}
+.mh .mb-new-h h2{font-size:clamp(30px,6vw,48px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- vitrine: clothes hang from a gold rail ---------- */
+.mb-wall{position:relative;padding:clamp(80px,14vw,150px) 0 clamp(60px,9vw,110px);background:
+ repeating-linear-gradient(90deg,rgba(201,162,74,.07) 0 1px,transparent 1px 64px),linear-gradient(180deg,var(--lac),#15120F 50%,var(--lac))}
+.mb-wall-h{padding:0 var(--gut);margin:0 auto 46px;max-width:1240px}.mb-wall-h p{margin-top:12px;font-size:16.5px;color:rgba(237,227,204,.72)}
+.mb-rail{position:relative;max-width:1400px;margin:0 auto}
+.mb-bar{position:absolute;left:var(--gut);right:var(--gut);top:12px;height:7px;border-radius:4px;background:var(--bar);box-shadow:0 6px 14px rgba(0,0,0,.55);z-index:2}
+.mb-bar::before,.mb-bar::after{content:"";position:absolute;top:-5px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3CC,#C9A24A 45%,#6E5220)}
+.mb-bar::before{left:-8px}.mb-bar::after{right:-8px}
+.mb-row{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 20px;scrollbar-width:none;position:relative;z-index:3}
+.mb-row::-webkit-scrollbar{display:none}
+.mb-hang{flex:0 0 min(66vw,290px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;transform-origin:50% 8px}
+.mb-hg{width:58%;height:auto;margin-bottom:-3px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.mb-fr{display:block;width:100%;aspect-ratio:3/4;padding:7px;border:1px solid rgba(201,162,74,.75);background:#0B0A08;box-shadow:0 30px 50px -20px rgba(0,0,0,.9);position:relative}
+.mb-fr::after{content:"";position:absolute;inset:7px;border:1px solid rgba(241,220,156,.28);pointer-events:none}
+.mb-fr img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mb-hang:hover .mb-fr img,.mb-acc-g a:hover .mb-fr img{transform:scale(1.04)}
+.mb-tag{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;text-align:center}
+.mb-tag em{font:italic 500 19px/1.2 var(--serif);color:var(--ivory)}
+@media (min-width:1100px){.mb-row{justify-content:center}.mb-hang{flex-basis:calc((100% - 4*30px)/5)}}
+
+/* ---------- the coat with the price the shop showed ---------- */
+.mb-fur{display:grid;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(60px,10vw,130px) var(--gut);max-width:1240px;margin:0 auto}
+.mb-fur-ph{aspect-ratio:3/4;padding:9px;border:1px solid rgba(201,162,74,.8);background:#0B0A08;max-width:520px;width:100%;justify-self:center;position:relative}
+.mb-fur-ph::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(201,162,74,.25);pointer-events:none}
+.mb-fur-ph img{width:100%;height:100%;object-fit:cover}
+.mb-fur-c h2{font-size:clamp(32px,6vw,54px)}
+.mb-old{position:relative;display:inline-block;margin-top:26px;font:500 clamp(22px,4vw,32px)/1 var(--sign);color:rgba(237,227,204,.42)}
+.mb-old svg{position:absolute;left:-4%;top:28%;width:108%;height:40%;overflow:visible}
+.mb-cut{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
+.mb-new{display:flex;align-items:baseline;gap:12px;margin-top:6px}.mb-new b{font:600 clamp(48px,11vw,104px)/1 var(--sign);letter-spacing:-.01em}
+.mb-new small{font:500 20px var(--serif);color:var(--gold)}
+.mb-note{margin-top:16px;font-size:14.5px;color:rgba(237,227,204,.6)}
+.mb-fur-t{display:flex;gap:12px;margin:26px 0}
+.mb-fur-t button{width:64px;aspect-ratio:3/4;padding:3px;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,74,.3);background:none;transition:border-color .3s}
+.mb-fur-t button[aria-pressed=true]{border-color:var(--gold-hi)}.mb-fur-t img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+@media (min-width:860px){.mb-fur{grid-template-columns:1fr 1fr}}
+
+/* ---------- shoe hall: white shelves, like the real one ---------- */
+.mb-hall{background:radial-gradient(90% 60% at 20% 10%,#FFFFFF,transparent 60%),radial-gradient(70% 50% at 90% 80%,#E9E6E0,transparent 70%),var(--marble);color:var(--ink);padding-bottom:clamp(60px,9vw,110px)}
+.mb-hall-top{position:relative;height:min(70svh,640px);overflow:hidden;background:var(--lac)}
+.mb-hall-top img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
+.mb-hall-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--lac) 0,rgba(16,14,12,0) 22%,rgba(243,241,237,0) 62%,var(--marble) 100%)}
+.mh .mb-hall-top h2{position:absolute;z-index:2;left:var(--gut);bottom:clamp(20px,4vw,40px);color:var(--ink)}
+.mb-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(34px,5vw,56px) clamp(14px,3vw,34px);padding:clamp(30px,5vw,54px) var(--gut) 0;max-width:1320px;margin:0 auto}
+.mb-shoe{display:flex;flex-direction:column;gap:6px;position:relative}
+.mb-sp{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:16px 16px 4px 4px;background:#fff;position:relative;box-shadow:0 1px 0 #fff inset}
+.mb-sp img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.mb-shoe:hover .mb-sp img{transform:scale(1.05)}
+.mb-sp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(#FFFFFF,#E4E0D8);box-shadow:0 10px 16px -6px rgba(60,45,20,.35),0 -1px 0 rgba(255,236,190,.9)}
+.mb-shoe em{margin-top:10px;font:italic 500 18px/1.2 var(--serif)}
+.mb-hall .mb-pr{color:#7A5C22}.mb-hall .mb-pr i,.mb-hall .mb-pr small{color:#6B655C}
+.mb-sz{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:46px var(--gut) 0;max-width:1320px;margin:0 auto}
+.mb-sz p{width:100%;font:500 20px var(--serif)}
+.mb-sz button{display:inline-flex;align-items:center;min-width:58px;min-height:50px;border:1px solid #BFA46A;border-radius:999px;background:#fff;font:600 17px var(--sign);color:var(--ink);justify-content:center;transition:background .3s,color .3s}
+.mb-sz button:hover{background:var(--ink);color:var(--gold-hi)}
+@media (min-width:900px){.mb-shelf{grid-template-columns:repeat(5,1fr)}}
+
+/* ---------- bag and scarf ---------- */
+.mb-acc{position:relative;padding:clamp(70px,10vw,120px) var(--gut)}
+.mb-acc>.mb-fl{height:46px;bottom:auto;opacity:.9}
+.mb-acc-g{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,34px);max-width:1100px;margin:30px auto 0;align-items:end}
+.mb-acc-g>a{display:flex;flex-direction:column;gap:8px}.mb-acc-g em{margin-top:8px;font:italic 500 18px/1.2 var(--serif)}
+.mb-acc-t{grid-column:1/-1}.mb-acc-t p{margin-top:10px;color:rgba(237,227,204,.7)}
+@media (min-width:860px){.mb-acc-g{grid-template-columns:1fr 1fr 1.1fr}.mb-acc-t{grid-column:auto;align-self:center}}
+
+/* ---------- the building ---------- */
+.mb-house{display:grid;background:#0C0B09}
+.mb-house-ph{height:min(78svh,760px);overflow:hidden}.mb-house-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0}
+.mb-house-c{padding:clamp(40px,7vw,100px) var(--gut);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mb-house-c .mbr{width:112px;height:112px;margin-bottom:10px}
+.mb-addr{font:500 21px/1.35 var(--serif)}
+.mb-house-c .mb-cta{justify-content:flex-start;margin-top:12px}
+.mb-kids{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(201,162,74,.3)}
+.mb-kids img{width:78px;height:104px;object-fit:cover;border-radius:40px 40px 2px 2px;border:1px solid rgba(201,162,74,.6)}
+@media (min-width:900px){.mb-house{grid-template-columns:1.1fr 1fr;align-items:center}.mb-house-ph{height:100svh;max-height:900px}}
+
+/* ---------- Reels in gold-edged phones ---------- */
+.mb-reels{padding:clamp(70px,10vw,130px) 0}
+.mb-ph-row{display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 10px;scrollbar-width:none;justify-content:flex-start}
+.mb-ph-row::-webkit-scrollbar{display:none}
+.mb-phone{flex:0 0 min(56vw,250px);scroll-snap-align:center;display:flex;flex-direction:column;gap:8px}
+.mb-scr{display:block;aspect-ratio:9/16;padding:7px;border-radius:34px;background:linear-gradient(#1C1915,#060505);border:1.5px solid rgba(201,162,74,.75);box-shadow:0 30px 60px -24px #000,inset 0 0 0 1px rgba(255,236,180,.12)}
+.mb-scr video,.mb-scr img{width:100%;height:100%;object-fit:cover;border-radius:27px;display:block;background:#000}
+.mb-rv{margin-top:8px;font:500 13px var(--sign);color:var(--gold)}.mb-rv b{font-size:17px;color:var(--gold-hi)}
+.mb-phone em{font:italic 500 18px/1.2 var(--serif)}
+@media (min-width:900px){.mb-ph-row{justify-content:center}}
+
+/* ---------- end ---------- */
+.mb-end{position:relative;padding:110px var(--gut) calc(var(--tab) + 40px);text-align:center}
+.mb-end>.mb-fl{height:60px;bottom:auto;opacity:.85}
+.mb-end-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mb-end-c p{margin:0 auto}
+.mb-end-w{font:600 clamp(44px,11vw,120px)/1 var(--sign);letter-spacing:.14em;margin-right:-.14em !important}
+.mb-tels{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font:500 22px var(--serif)}.mb-tels a{color:var(--gold-hi)}
+.mb-end-c a{text-underline-offset:4px}
+
+@media (prefers-reduced-motion:reduce){.mo-door i,.mb-word{animation:none}.mb-fr img,.mb-sp img{transition:none}}
+
+/* catalog and product headings in the boutique's serif, not shouted */
+h1.two,h1.S{font-family:var(--serif);font-weight:600;letter-spacing:0}.two .S{text-transform:none}
+h1.two span:first-child{font-family:var(--serif);font-weight:600;letter-spacing:.03em}
+
+/* ---------- day mode: the same boutique by daylight (white, ink, deeper gold) ---------- */
+html:not(.night) .mh{--lac:#FFFFFF;--lac2:#F4F2EE;--ivory:#16130F;--gold-hi:#8A6A2C;--gold:#A9862F;background:#fff;color:#16130F;--dotbg:#fff}
+html:not(.night) body[data-r=home]:not(.sc) #hd{color:#fff}
+html:not(.night) .mb-wall{background:repeating-linear-gradient(90deg,rgba(169,134,47,.08) 0 1px,transparent 1px 64px),linear-gradient(180deg,#fff,#F6F4F0 50%,#fff)}
+html:not(.night) .mb-fl i{background:linear-gradient(90deg,#E9E5DD,#FFFFFF 30%,#F1EDE6 62%,#DDD7CC);border-right-color:rgba(169,134,47,.55)}
+html:not(.night) .mb-fr,html:not(.night) .mb-fur-ph{background:#fff}
+html:not(.night) .mb-fr{box-shadow:0 26px 40px -24px rgba(40,30,10,.35)}
+html:not(.night) .mb-house{background:#F6F4F0}
+html:not(.night) .mb-pr s,html:not(.night) .mb-old{color:rgba(22,19,15,.4)}
+html:not(.night) .mb-pr small,html:not(.night) .mb-pr i,html:not(.night) .mb-note,html:not(.night) .mb-wall-h p,html:not(.night) .mb-acc-t p{color:rgba(22,19,15,.62)}
+html:not(.night) .mb-hall-top::after{background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 22%,rgba(243,241,237,0) 62%,var(--marble) 100%)}
+html:not(.night) .mb-btn{color:#16130F;border-color:rgba(169,134,47,.8)}
+html:not(.night) .mb-btn.gold{color:#15120E}
+html:not(.night) .mb-new-h{color:#16130F}
+.mh .mb-new{display:block}.mh .mb-new .grid{width:100%}
+html.day body[data-r=home]:not(.sc) .brand img,body[data-r=home]:not(.sc) .brand img{filter:brightness(0) invert(1)}
+
+/* ---------- shop pages like his mockup: serif names and prices, quiet buttons, underline tabs ---------- */
+.ci h3,.card .ci h3{font:500 18px/1.2 var(--serif);letter-spacing:0;text-transform:none}
+.card .ci h3 a{text-decoration:none}
+.pr,.card .pr{font:600 17px/1.3 var(--serif);margin-top:2px}
+html.night .card .pr{color:#E2C77E}
+.card .add10{min-height:38px;margin-top:10px;border-radius:999px;background:transparent;color:inherit;border:1px solid rgba(169,134,47,.55);font:500 14px var(--sans)}
+.card .add10:hover{background:rgba(169,134,47,.12)}
+.chips[role=group]{gap:4px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(128,118,100,.3)}
+.chips[role=group] .chip,.chips[role=group] .chip.on{flex:none;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:inherit;font:500 18px var(--serif);opacity:.7}
+.chips[role=group] .chip.on{border-bottom-color:currentColor;opacity:1}
+.chips[role=group] .chip.on{background:none!important;color:inherit!important;border-color:transparent transparent currentColor!important}
+.chip,.sz{border-radius:999px}
+.chips[role=group] .chip{border-radius:0}
