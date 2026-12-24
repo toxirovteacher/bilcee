@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<style>html,body{margin:0;background:#000;overflow:hidden;width:1280px;height:720px}
+video{position:fixed;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;transform:translate(0,720px) rotate(-90deg);object-fit:cover}
+#s{position:fixed;right:4px;bottom:2px;color:#0f0;font:10px monospace;z-index:2}</style></head><body>
+<video id="v" muted playsinline preload="auto"></video><div id="s">wait</div>
+<script>
+const q=new URLSearchParams(location.search),v=document.getElementById('v'),s=document.getElementById('s');
+v.src=q.get('v');v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.max(.2,v.duration*(+q.get('f')||.35))});
+v.addEventListener('seeked',()=>{s.textContent='';document.title='ready'});v.addEventListener('error',()=>{s.textContent='err';document.title='err'});
+</script></body></html>
